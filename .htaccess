@@ -1,0 +1,14 @@
+# =============================================================
+# .htaccess — Rewrite untuk URL pendek yang bersih
+# domainmu.com/shortener/aB3xK  →  redirect.php?alias=aB3xK
+# =============================================================
+
+RewriteEngine On
+
+# Jangan rewrite kalau file/folder aslinya memang ada
+# (misal index.html, style.css, api.php tetap diakses langsung)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Tangkap semua path 1 segmen (misal /aB3xK) dan arahkan ke redirect.php
+RewriteRule ^([a-zA-Z0-9_-]+)$ redirect.php?alias=$1 [L,QSA]
