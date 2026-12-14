@@ -2,4 +2,4 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/pwegpszr/public_html/s/
-    - /bin/cp index.html script.js style.css .htaccess $DEPLOYPATH
+    - /bin/cp index.html script.js style.css api.php redirect.php .htaccess $DEPLOYPATH
