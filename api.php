@@ -5,11 +5,21 @@
 // POST                → buat link baru (shorten)
 // =============================================================
 
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'pwegpszr_shortener');   // ← ganti ini
-define('DB_USER', 'pwegpszr_neonal');    // ← ganti ini
-define('DB_PASS', 'NeonalPlayinDBUSER25!');    // ← ganti ini
-define('DB_CHARSET', 'utf8mb4');
+// Kredensial dibaca dari .env di folder yang sama, tidak ditulis di kode.
+$envPath = __DIR__ . '/.env';
+if (file_exists($envPath)) {
+    foreach (file($envPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+        $line = trim($line);
+        if ($line === '' || strpos($line, '#') === 0 || strpos($line, '=') === false) continue;
+        list($key, $value) = explode('=', $line, 2);
+        $_ENV[trim($key)] = trim($value, " \t\n\r\0\x0B\"'");
+    }
+}
+define('DB_HOST', $_ENV['DB_HOST'] ?? 'localhost');
+define('DB_NAME', $_ENV['DB_NAME'] ?? '');
+define('DB_USER', $_ENV['DB_USER'] ?? '');
+define('DB_PASS', $_ENV['DB_PASS'] ?? '');
+define('DB_CHARSET', $_ENV['DB_CHARSET'] ?? 'utf8mb4');
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
