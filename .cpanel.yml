@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/pwegpszr/public_html/s/
+    - /bin/cp index.html script.js style.css .htaccess $DEPLOYPATH
